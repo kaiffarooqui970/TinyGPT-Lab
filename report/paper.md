@@ -5,7 +5,22 @@
 
 ## Abstract
 
-<!-- ABSTRACT: written last, from the results below. -->
+We build a complete small-scale language-modelling and interpretability pipeline from scratch
+in PyTorch: a byte-level BPE tokenizer, a modern decoder-only transformer, a training loop with
+bit-exact resume, sparse autoencoders (SAEs), and analysis tools. We train five models from
+0.43M to 10.6M non-embedding parameters on TinyStories at 20 tokens per parameter. Their losses
+follow L(N) = 1.282 + 376.9·N^(−0.435) (α 95% CI [0.409, 0.461], RMSE 0.0025 nats), and a fit
+on the four smallest models predicts the largest within 0.011 nats. On the largest model, TopK
+SAEs dominate L1 SAEs at every sparsity level. The chosen SAE (k = 32, 6,144 latents) recovers
+99.4% of the zero-ablation CE gap with no dead latents, and 74% of 50 randomly sampled latents
+receive an interpretable label (AI-drafted). As an original extension, we train SAEs with an
+identical recipe on three model sizes and match their features on shared tokens. Feature
+overlap with the largest model falls with the size gap (median best-match correlation 0.74
+across seeds, 0.60 for a 2.2× smaller model, 0.52 for a 6× smaller one). The 3% of
+reproducible features that appear only at the largest scale are contextual rather than lexical
+(median token-identity correlation 0.14 vs 0.77). Causal tests are a mostly negative result:
+single-latent ablations are indistinguishable from random controls, and steering works for one
+of three features (a "fight" feature, d = 1.03) and only at strengths that degrade fluency.
 
 ## 1. Introduction
 
@@ -194,8 +209,71 @@ dying.
 
 ### 4.3 Interpreting features
 
-<!-- PENDING: hand labels of 50 random latents (report/results/label_sheet.md) and the
-ablation / steering runs (scripts/run_interventions.py) once features are chosen. -->
+**Labels.** Of 50 latents sampled uniformly at random (seed 0) from the k = 32 SAE,
+**37 (74%) are interpretable, 8 (16%) partly, and 5 (10%) not**
+(`report/results/feature_labels.md`). *These labels were drafted by an AI assistant (Claude)
+from the dashboard's top contexts and logit effects, and are not yet independently reviewed by
+the author.* Most interpretable latents are narrow and lexical-in-context: "anymore" after "not
+scared" (#249), "sun" in "until the sun went down" (#4989), "the" + adjective at the start of a
+sentence. Several are structural. #2411 fires on the opening quote of a reply that answers a
+question, and #100 on the story boundary. Several latents track sub-word pieces ("cur", "ed")
+or a data-encoding artifact (the mojibake "€" of curly quotes, #3319).
+
+**A position-0 artifact.** Three of the five uninterpretable latents (#16, #3863, #4103) fire
+with a large, constant activation on the *first token of each 256-token window*, whatever that
+token is. Position 0 has no context to attend to, so its residual stream is atypical, and the
+SAE spends latents on it. Excluding position 0 from SAE training (as is common practice for BOS
+tokens) would free these latents.
+
+**Causal tests: largely a negative result.** We tested three labelled features: a dialogue
+feature (#2411, opening quote of a reply), a semantic one (#3964, "thirsty") and an action one
+(#5184, "fight"). Each was compared with 10 random latents of similar frequency
+(`report/results/interventions.json`, Figure `interventions.png`).
+
+| feature | positions | KL on ablation (95% CI) | control KL (mean of 10) | Δ watch-token prob. |
+|---|---|---|---|---|
+| #2411 dialogue reply | 780 | 0.0016 [0.0014, 0.0019] | 0.0179 | +3e-5 |
+| #3964 thirsty | 1,055 | 0.0006 [0.0005, 0.0007] | 0.0101 | ≈ 0 |
+| #5184 fight | 416 | 0.0105 [0.0083, 0.0130] | 0.0109 | ≈ 0 |
+
+*Ablation.* Removing a single latent's contribution where it fires barely changes the next-token
+distribution. It changes it no more than removing a random latent of similar frequency, and two
+of the three features change it *less*. The changes in the probability of the feature's
+watch-tokens (e.g. " water", " drink" for "thirsty") are indistinguishable from zero. A
+plausible reading is redundancy: at layer 3 of 6, the information a single TopK latent carries
+is also available from neighbouring latents and from later layers, which can recompute it.
+
+*Steering.* Adding α·d_i at every position, with α equal to 1× and 2× the latent's maximum
+activation, did not raise watch-token rates for any of the three features. All CIs include
+zero, and at 2× the dialogue feature even lowers the quote rate (d = −0.40, CI includes 0).
+Only the "fight" direction measurably increased its own feature's activation (Cohen's
+d = 0.45, CI [0.002, 0.028]). Its samples drift toward conflict ("I want to keep fighting"),
+but at 2× this comes with a large fluency cost (+0.81 nats NLL, d = 1.66).
+
+Because 1–2× the maximum activation may simply be too weak, we repeated the steering at
+**4× and 8×** (`report/interventions_strong/results/interventions.json`, Figure
+`interventions_strong.png`). The three features
+then behave differently:
+
+| feature | strength | watch-token rate (base → steered) | Cohen's d | own activation d | Δ NLL (nats) |
+|---|---|---|---|---|---|
+| #5184 fight | 4× | 0.12% → 1.56% (Δ CI [+0.86, +2.07] pp) | **+1.03** | **+1.49** | +3.04 |
+| #5184 fight | 8× | 0.12% → 1.33% | +1.21 | +1.40 | +6.04 |
+| #3964 thirsty | 4× | 0.12% → 0.16% | +0.05 (CI incl. 0) | −0.03 | +0.79 |
+| #2411 dialogue reply | 4× | 2.58% → 0.74% | **−0.82** | −0.13 | +1.76 |
+
+- **"Fight" is causally steerable**: fight-words become 13× more frequent ("it won against
+  fire, it broke things"). This happens only in a regime where fluency collapses (+3 nats
+  per token).
+- **"Thirsty" does not steer** at any strength.
+- **"Dialogue reply" steers the wrong way**: quotes *disappear*. One possible reading (not tested
+  here): the latent fires *on* the opening quote, so its direction may encode "a quote has just
+  been opened". Adding it everywhere would then signal that no new quote is needed.
+
+Overall, one of three features has a clean causal effect in the expected direction, and only
+at strengths that damage the text. The interpretability of a latent's *activations* is
+therefore a poor guide to whether its *direction* is a usable control knob at this scale.
+
 
 ### 4.4 Universality across scale
 
@@ -238,13 +316,35 @@ after "the other"), the object of "ate" (latent 126), and the activity after "lo
   missed.
 - **Untuned SAE learning rate.** At k = 32, lr 1e-3 beats the default 4e-4 (ΔCE 0.037 vs
   0.046). We kept 4e-4 everywhere so that runs stay comparable.
+- **Weak causal evidence.** Single-latent ablations were indistinguishable from random
+  controls, and steering moved behaviour for at most one of three features. Interpretable
+  activation patterns therefore do not show that the model *uses* a feature in a causally
+  isolated way.
+- **Feature labels are AI-drafted.** The 50 labels were drafted by Claude and have not yet been
+  reviewed by a human annotator, so they are an upper-bound estimate of interpretability.
+- **Position-0 artifact.** SAEs were trained on all positions, including the context-free
+  first token, which wastes some latents.
 - **Activation correlation is not identity.** A best-match correlation below 0.3 can also mean
   that a feature is split or merged differently, not that it is absent. The seed ceiling
   (55% of latents ≥ 0.7) shows that SAEs only partly reproduce themselves even at one size.
 
 ## 6. Conclusion
 
-<!-- Written last. -->
+At 0.4M–10.6M parameters, both regularities this project set out to reproduce hold. Loss
+follows a power law precise enough to predict an unseen model size, and TopK SAEs decompose the
+residual stream into mostly interpretable features at a small cost to the loss. The
+cross-scale comparison adds a concrete picture of what scale buys. Smaller models' features
+largely persist in the larger model, and the features that appear only at the largest scale are
+contextual (syntactic or semantic roles) rather than token detectors. The causal tests temper
+this. Readable activation patterns did not translate into isolated, steerable mechanisms: one
+of three features steered cleanly, and only at strengths that broke fluency.
+
+The clearest next steps are: excluding position 0 from SAE training; larger activation sets and
+a tuned SAE learning rate; repeated training seeds per model size, so that scaling CIs include
+seed variance; human review of the feature labels; and steering at several layers or via
+clamping rather than adding, to test whether the weak causal effects reflect redundancy across
+layers or a limitation of additive steering. The S5 weight snapshots kept during training also
+allow the second extension we considered: tracking when features emerge during training.
 
 ## References
 

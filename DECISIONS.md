@@ -98,3 +98,9 @@ Options considered: (1) universality across scale, (2) feature emergence over tr
 - **Chosen SAE: TopK k = 32 (`sweep_s5/*_topk_k32`)**: it sits at the knee of the Pareto curve, with 0% dead latents, FVU 0.055 and CE +0.046 nats when spliced (99.38% of the zero-ablation gap recovered). k = 64/128 buy little fidelity for 2–4× more active latents per token, and k = 8 leaves 21% of latents dead.
 - **TopK dominates L1 at every L0** (e.g. L1 λ=1: L0 124, CE +0.128 vs TopK k=128: CE +0.026), as Gao et al. (2024) report.
 - **The base SAE LR (4e-4) is not optimal**: lr 1e-3 at k = 32 gives CE +0.037 (vs +0.046). We keep 4e-4 for every reported SAE so the sweep and universality runs stay comparable, and report this as a negative result.
+
+## Phase 8 — Interpretation
+
+- **Feature labels drafted by Claude**: the author asked to finish quickly, so the 50-latent sample was labelled by the assistant from the dashboard; this is marked as AI-drafted in the paper and README, pending human review. 37 interpretable / 8 partly / 5 not.
+- **Intervention features: #2411 (dialogue reply), #3964 (thirsty), #5184 (fight)**: clear labels with single-token watch words, spanning structural, semantic and action features.
+- **Steering re-run at 4x/8x the max activation** (`configs/interventions_strong.yaml`): at 1-2x nothing moved, so the null result could have been a dosing problem. At 4x, only "fight" steers (d = 1.03), with +3 nats NLL; both runs are reported.

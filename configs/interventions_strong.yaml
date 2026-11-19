@@ -1,0 +1,10 @@
+# Phase 8 follow-up: same features as configs/interventions.yaml at 4x larger steering
+# strength (the first run, at 1-2x the max activation, shifted almost nothing).
+sae: "runs/sae/sweep_s5/*_topk_k32/sae.pt"
+features:
+  - {name: dialogue_reply, feature: 2411, watch: ['"', ' "', ' said', ' asked'], steer_multipliers: [16.0, 32.0]}
+  - {name: thirsty, feature: 3964, watch: [' thirsty', ' water', ' drink', ' drank'], steer_multipliers: [16.0, 32.0]}
+  - {name: fight, feature: 5184, watch: [' fight', ' fighting', ' fought', ' angry'], steer_multipliers: [16.0, 32.0]}
+prompts: ["Once upon a time", "The little dog", "Tom and Sue went to the park.", "One day, Lily"]
+n_controls: 3
+out: report/interventions_strong

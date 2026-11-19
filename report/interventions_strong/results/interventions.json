@@ -1,0 +1,311 @@
+{
+  "dialogue_reply": {
+    "feature": 2411,
+    "freq": 0.0024785,
+    "watch": [
+      "\"",
+      " \"",
+      " said",
+      " asked"
+    ],
+    "ablation": {
+      "n_positions": 780,
+      "delta_loss_on_active": [
+        0.00022834319147827604,
+        -0.003689611696693016,
+        0.004251786452868354
+      ],
+      "kl_on_active": [
+        0.001606485506548111,
+        0.0013664369407771404,
+        0.0018639600394721957
+      ],
+      "delta_watch_prob": [
+        3.128377775955267e-05,
+        1.629283015918001e-05,
+        5.171119572223692e-05
+      ],
+      "controls_delta_watch_prob": [
+        -0.00024747411953285336,
+        6.630807092733448e-06,
+        2.7400421913625905e-06
+      ],
+      "controls_kl": [
+        0.012901758775115013,
+        0.001214906107634306,
+        0.0012661656364798546
+      ],
+      "control_ids": [
+        3918,
+        3183,
+        5200
+      ]
+    },
+    "steering": {
+      "16.0": {
+        "watch_rate": {
+          "diff": -0.018359374999999997,
+          "ci_lo": -0.027734375,
+          "ci_hi": -0.008203125000000002,
+          "cohens_d": -0.817656884831928,
+          "steered_mean": 0.007421875,
+          "baseline_mean": 0.02578125
+        },
+        "feature_act": {
+          "diff": -0.0008755936461966483,
+          "ci_lo": -0.004171685258334037,
+          "ci_hi": 0.001463129793992265,
+          "cohens_d": -0.1281773131136063,
+          "steered_mean": 0.001152802148135379,
+          "baseline_mean": 0.0020283957943320273
+        },
+        "nll": {
+          "diff": 1.7574902698397634,
+          "ci_lo": 1.5092870957031843,
+          "ci_hi": 1.9613412458449602,
+          "cohens_d": 3.4138466754571057,
+          "steered_mean": 2.8731296092271803,
+          "baseline_mean": 1.1156393393874169
+        }
+      },
+      "32.0": {
+        "watch_rate": {
+          "diff": -0.02578125,
+          "ci_lo": -0.034375,
+          "ci_hi": -0.017578125,
+          "cohens_d": -1.3028745198170424,
+          "steered_mean": 0.0,
+          "baseline_mean": 0.02578125
+        },
+        "feature_act": {
+          "diff": -0.0020283957943320273,
+          "ci_lo": -0.005112275816500186,
+          "ci_hi": 0.0,
+          "cohens_d": -0.31903655578000145,
+          "steered_mean": 0.0,
+          "baseline_mean": 0.0020283957943320273
+        },
+        "nll": {
+          "diff": 3.710974146425724,
+          "ci_lo": 3.470641137696803,
+          "ci_hi": 3.9122003447264433,
+          "cohens_d": 7.234581145812636,
+          "steered_mean": 4.826613485813141,
+          "baseline_mean": 1.1156393393874169
+        }
+      }
+    },
+    "steer_scale_note": "vector = d_i * max_act * mult / 4",
+    "examples": {
+      "baseline": "Once upon a time, there was a little girl who wanted to go on an adventure. So one day she decided to get in the car and go on an adventure.\n\nOn her way, she saw a big machine that she had never seen before. It was so big, it had so many buttons, but she was very creative",
+      "x16.0": "Once upon a time, there was a little boy who liked to pretend, it was creative and he liked to play.\n\n\"I'm, Mommy,\" he liked to get the best day, and a good night, there was a big day. Tom, he started to do an exciting day and his hair, his hat and his",
+      "x32.0": "Once upon a time, there was a big day, there was a great big, day, because until the sky, and then, I time, because the sky, he sunset, night -, I will -, every day - I just so, Tom, happened, day, Spot - so sunset,, a big, night sky"
+    }
+  },
+  "thirsty": {
+    "feature": 3964,
+    "freq": 0.003947,
+    "watch": [
+      " thirsty",
+      " water",
+      " drink",
+      " drank"
+    ],
+    "ablation": {
+      "n_positions": 1055,
+      "delta_loss_on_active": [
+        0.0005043933445297569,
+        -0.001536421248760047,
+        0.002559770608706901
+      ],
+      "kl_on_active": [
+        0.0005645320602596455,
+        0.00045894913990949496,
+        0.0006718752511931832
+      ],
+      "delta_watch_prob": [
+        -2.9822435792194372e-06,
+        -4.259403488910075e-06,
+        -1.5985253687418337e-06
+      ],
+      "controls_delta_watch_prob": [
+        -3.8148693420225754e-05,
+        1.8861365447264689e-07,
+        4.344987974036485e-05
+      ],
+      "controls_kl": [
+        0.002487701829522848,
+        0.02389534004032612,
+        0.015716195106506348
+      ],
+      "control_ids": [
+        123,
+        471,
+        272
+      ]
+    },
+    "steering": {
+      "16.0": {
+        "watch_rate": {
+          "diff": 0.00039062500000000013,
+          "ci_lo": -0.0023437500000000003,
+          "ci_hi": 0.00390625,
+          "cohens_d": 0.05150787536377129,
+          "steered_mean": 0.0015625,
+          "baseline_mean": 0.001171875
+        },
+        "feature_act": {
+          "diff": -0.0014554481487721212,
+          "ci_lo": -0.021245638007530945,
+          "ci_hi": 0.016999749795068055,
+          "cohens_d": -0.03368963924362995,
+          "steered_mean": 0.017078707972541452,
+          "baseline_mean": 0.018534156121313573
+        },
+        "nll": {
+          "diff": 0.7879336521029472,
+          "ci_lo": 0.5340104178711772,
+          "ci_hi": 1.0152916320040821,
+          "cohens_d": 1.4167385984430994,
+          "steered_mean": 1.903572991490364,
+          "baseline_mean": 1.1156393393874169
+        }
+      },
+      "32.0": {
+        "watch_rate": {
+          "diff": -0.0003906249999999999,
+          "ci_lo": -0.003125,
+          "ci_hi": 0.0015625,
+          "cohens_d": -0.06757769403197444,
+          "steered_mean": 0.00078125,
+          "baseline_mean": 0.001171875
+        },
+        "feature_act": {
+          "diff": -0.007519459025934341,
+          "ci_lo": -0.02323509181034751,
+          "ci_hi": 0.0035839753784239264,
+          "cohens_d": -0.23388728827810765,
+          "steered_mean": 0.011014697095379233,
+          "baseline_mean": 0.018534156121313573
+        },
+        "nll": {
+          "diff": 3.8839037671685217,
+          "ci_lo": 3.5997658019512895,
+          "ci_hi": 4.111567705534398,
+          "cohens_d": 6.4932921579969705,
+          "steered_mean": 4.999543106555938,
+          "baseline_mean": 1.1156393393874169
+        }
+      }
+    },
+    "steer_scale_note": "vector = d_i * max_act * mult / 4",
+    "examples": {
+      "baseline": "Once upon a time, there was a little girl who wanted to go on an adventure. So one day she decided to get in the car and go on an adventure.\n\nOn her way, she saw a big machine that she had never seen before. It was so big, it had so many buttons, but she was very creative",
+      "x16.0": "Once upon a time, there was a little girl who wanted to help her dad. She asked if she could do some chores, it would be fun.\n\nThe dad was worried about her, so she decided to play with her friends.\n\nWhen she was tired, she decided to take a break, so she set her house",
+      "x32.0": "Once upon a time, there was a little boy who wanted to help his dad. He had one big dog familyeded their need help, itdeleded their little oneed themselves what theyedededed what their friendsededed together their rewardedededed themselves what whatedededed them grounded"
+    }
+  },
+  "fight": {
+    "feature": 5184,
+    "freq": 0.001283,
+    "watch": [
+      " fight",
+      " fighting",
+      " fought",
+      " angry"
+    ],
+    "ablation": {
+      "n_positions": 416,
+      "delta_loss_on_active": [
+        -0.005446732230736346,
+        -0.01912966528340733,
+        0.007838713056886402
+      ],
+      "kl_on_active": [
+        0.010535470874432261,
+        0.008296393281088619,
+        0.012999040876171365
+      ],
+      "delta_watch_prob": [
+        -2.9229338701086682e-06,
+        -6.465093282713548e-06,
+        -2.3611027262728938e-07
+      ],
+      "controls_delta_watch_prob": [
+        -2.9477021143975435e-06,
+        1.4143915905151516e-07,
+        0.00016672622587066144
+      ],
+      "controls_kl": [
+        0.0032776687294244766,
+        0.02310546301305294,
+        0.015205991454422474
+      ],
+      "control_ids": [
+        4004,
+        3092,
+        5583
+      ]
+    },
+    "steering": {
+      "16.0": {
+        "watch_rate": {
+          "diff": 0.014453125,
+          "ci_lo": 0.00859375,
+          "ci_hi": 0.020703125,
+          "cohens_d": 1.0310878597057078,
+          "steered_mean": 0.015625,
+          "baseline_mean": 0.001171875
+        },
+        "feature_act": {
+          "diff": 0.09190880977548659,
+          "ci_lo": 0.06699713233392686,
+          "ci_hi": 0.11993771015550009,
+          "cohens_d": 1.4914556720152268,
+          "steered_mean": 0.09378182315267622,
+          "baseline_mean": 0.0018730133771896363
+        },
+        "nll": {
+          "diff": 3.0438729658722883,
+          "ci_lo": 2.7793605491518973,
+          "ci_hi": 3.2783724969998,
+          "cohens_d": 5.261736941456713,
+          "steered_mean": 4.159512305259705,
+          "baseline_mean": 1.1156393393874169
+        }
+      },
+      "32.0": {
+        "watch_rate": {
+          "diff": 0.012109375,
+          "ci_lo": 0.0078125,
+          "ci_hi": 0.01640625,
+          "cohens_d": 1.2123385277563166,
+          "steered_mean": 0.01328125,
+          "baseline_mean": 0.001171875
+        },
+        "feature_act": {
+          "diff": 0.06764762479579077,
+          "ci_lo": 0.047496543905872386,
+          "ci_hi": 0.08895178108796244,
+          "cohens_d": 1.3965330334827828,
+          "steered_mean": 0.0695206381729804,
+          "baseline_mean": 0.0018730133771896363
+        },
+        "nll": {
+          "diff": 6.035578204691411,
+          "ci_lo": 5.801242532581091,
+          "ci_hi": 6.245655601844191,
+          "cohens_d": 11.349877407151201,
+          "steered_mean": 7.151217544078827,
+          "baseline_mean": 1.1156393393874169
+        }
+      }
+    },
+    "steer_scale_note": "vector = d_i * max_act * mult / 4",
+    "examples": {
+      "baseline": "Once upon a time, there was a little girl who wanted to go on an adventure. So one day she decided to get in the car and go on an adventure.\n\nOn her way, she saw a big machine that she had never seen before. It was so big, it had so many buttons, but she was very creative",
+      "x16.0": "Once upon a time, there was a little fire. The fire fire was it. The want to break the want to be hot, so it got up fire and it was it. In it, it got hot, it broke bad bad. So it won it won against fire, it broke things and it broke down. \n\nIn",
+      "x32.0": "Once upon a time, there was a fire. They fighting hot fire and it won broke want it fire over. So bad, it off and it against fire and it mug it over bad things, it fire and it heads heads fighting over it over.Ow bad it won against fire. So they off fire, it off fire and fire"
+    }
+  }
+}

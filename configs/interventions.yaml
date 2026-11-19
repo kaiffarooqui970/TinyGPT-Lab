@@ -1,0 +1,8 @@
+# Phase 8 causal tests on the chosen S5 SAE (TopK k=32). Features picked from the labelled
+# sample (report/results/feature_labels.md): one dialogue feature and two semantic features.
+sae: "runs/sae/sweep_s5/*_topk_k32/sae.pt"
+features:
+  - {name: dialogue_reply, feature: 2411, watch: ['"', ' "', ' said', ' asked']}
+  - {name: thirsty, feature: 3964, watch: [' thirsty', ' water', ' drink', ' drank']}
+  - {name: fight, feature: 5184, watch: [' fight', ' fighting', ' fought', ' angry']}
+prompts: ["Once upon a time", "The little dog", "Tom and Sue went to the park.", "One day, Lily"]

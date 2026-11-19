@@ -59,8 +59,8 @@ zero-ablation gap recovered. **TopK beats L1 at every sparsity level**, matching
 
 ### 3. Most features are interpretable
 
-In a draft labelling of 50 randomly sampled features, **74% are interpretable**, 16% are
-partly interpretable and 10% are not. Examples:
+Of 50 randomly sampled features, **74% are interpretable**, 16% are partly interpretable and
+10% are not. These labels were AI-drafted and not yet human-reviewed. Examples:
 
 | Feature | Fires on |
 |---|---|
@@ -68,6 +68,14 @@ partly interpretable and 10% are not. Examples:
 | #249 | "anymore" in *"they were not scared anymore"* |
 | #4989 | "sun" in *"they played until the sun went down"* |
 | #100 | the boundary between two stories |
+
+**But readable is not the same as causal.** Ablating a single feature changes the model no more
+than ablating a random one. Steering along a feature's direction worked for one of three
+features: "fight" words became 13× more frequent (Cohen's d = 1.03), but only at strengths that
+broke the text's fluency. "Thirsty" did nothing, and the dialogue feature steered the *wrong*
+way. This negative result is reported in full in the paper.
+
+<p align="center"><img src="report/figures/interventions_strong.png" width="820"></p>
 
 ### 4. Original extension: features across scale
 
@@ -206,15 +214,20 @@ These are stated honestly here; the details are in the paper.
   was kept for comparability.
 - **Position-0 artifact:** 3 of 50 sampled features fire only on the first token of a context
   window, because that position has no preceding context.
+- **Weak causal evidence:** single-feature ablations match random controls, and steering
+  worked cleanly for one of three features.
+- **AI-drafted feature labels:** the 50 labels were drafted by Claude and are awaiting human
+  review.
 
 ## Status
 
-| Phase | Status |
-|---|---|
-| 0–7: setup → tokenizer → data → model → training → scaling → activations → SAEs | ✅ Done |
-| 8: interpretation | 🟡 Dashboard and feature labels (draft) done; ablation and steering experiments in progress |
-| 9: universality across scale | ✅ Done |
-| 10: paper | 🟡 Method, results and limitations written; abstract and conclusion pending |
+All 11 phases are complete (0: setup → 10: write-up). The paper is a complete draft, and the
+next steps are listed in its conclusion.
+
+```bash
+uv run python scripts/run_interventions.py --config configs/interventions.yaml          # Phase 8 causal tests
+uv run python scripts/run_interventions.py --config configs/interventions_strong.yaml   # stronger steering
+```
 
 ## References
 
